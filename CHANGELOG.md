@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### 新增
+
+- **GitHub Actions CI**：新增 `.github/workflows/ci.yml`，在 Push / PR 时自动在 Python 3.11–3.12 上执行 `py_compile` 语法检查与全量 `unittest` 测试（与定时监控工作流分离）。
+- **项目配置**：新增 `.gitignore`（忽略 `__pycache__/`、`*.pyc`、`.env`、`.DS_Store`）。
+
 ### 修复
 
 - **延迟加载配置与安全校验**：将环境变量读取从模块导入期移至 `load_config()`，去除首尾空白并校验非空，支持无环境变量导入与单元测试。
@@ -18,4 +23,8 @@
 
 ### 测试
 
-- 新增 `tests/test_bark_notifier.py`（7 条单元测试），覆盖配置校验、非 JSON 错误、空数据、多币种/北京时间格式化及成功/失败退出码路径。
+- 在 `tests/test_bark_notifier.py` 新增 2 条测试（总计 9 条），覆盖空余额列表格式化及 `send_bark()` 响应状态返回（原 7 条覆盖配置校验、非 JSON 错误、空数据、多币种/北京时间格式化及成功/失败退出码路径）。
+
+### 文档
+
+- 更新 `README.md`：补充 CI 状态徽章、完整文件结构与本地 `unittest` 测试命令。
