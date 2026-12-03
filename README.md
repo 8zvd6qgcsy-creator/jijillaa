@@ -1,5 +1,11 @@
 # some milk · DeepSeek 余额监控
 
+<p>
+  <a href="https://github.com/8zvd6qgcsy-creator/jijillaa/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/8zvd6qgcsy-creator/jijillaa/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/8zvd6qgcsy-creator/jijillaa/actions/workflows/token-monitor.yml"><img alt="Monitor" src="https://github.com/8zvd6qgcsy-creator/jijillaa/actions/workflows/token-monitor.yml/badge.svg"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB">
+</p>
+
 每小时查一次 DeepSeek 账户余额，用 [Bark](https://github.com/Finb/Bark) 推到 iPhone。跑在 GitHub Actions 上，不需要本地电脑开着。
 
 ## 它做什么
@@ -21,12 +27,18 @@
 
 ```text
 bark_notifier.py                         查余额 + 推送的全部逻辑
-.github/workflows/token-monitor.yml      定时任务
+tests/test_bark_notifier.py              单元测试（配置校验、API 异常、多币种格式、Bark 推送）
+.github/workflows/token-monitor.yml      定时监控任务
+.github/workflows/ci.yml                 Push / PR 自动测试工作流
+requirements.txt                         运行时依赖
+CHANGELOG.md                             版本记录
 ```
 
-本地跑：
+本地运行与测试：
 
 ```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
 DEEPSEEK_API_KEY=sk-xxx BARK_URL=https://api.day.app/xxx/ python bark_notifier.py
 ```
 
