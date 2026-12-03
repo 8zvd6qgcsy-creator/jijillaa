@@ -74,6 +74,21 @@ class BarkNotifierTests(unittest.TestCase):
         )
         self.assertEqual(multi_title, "DeepSeek 余额 CNY ¥10.00 / USD $3.50")
 
+    def test_format_notification_empty_balances(self):
+        fixed_now = datetime(2026, 12, 2, 10, 7, tzinfo=timezone(timedelta(hours=8)))
+        title, body = bark_notifier.format_notification([], now=fixed_now)
+        self.assertEqual(title, "DeepSeek 余额无数据")
+        self.assertIn("12/02 10:07", body)
+        self.assertIn("未返回余额信息", body)
+
+    def test_send_bark_returns_response_ok_status(self):
+        session = MagicMock()
+        session.post.return_value = FakeResponse(ok=True)
+        self.assertTrue(bark_notifier.send_bark("T", "B", "https://api.day.app/k/", session=session))
+
+        session.post.return_value = FakeResponse(ok=False, status_code=500)
+        self.assertFalse(bark_notifier.send_bark("T", "B", "https://api.day.app/k/", session=session))
+
     def test_main_sends_alert_and_returns_nonzero_on_failure(self):
         session = MagicMock()
         session.get.return_value = FakeResponse(
