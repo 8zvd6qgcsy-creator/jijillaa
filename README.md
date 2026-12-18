@@ -22,6 +22,11 @@
 ```text
 bark_notifier.py                         查余额 + 推送的全部逻辑
 .github/workflows/token-monitor.yml      定时任务
+tests/                                   测试
+requirements.txt                         Python 依赖
+CHANGELOG.md                             变更记录
+LICENSE                                  MIT 许可证
+.gitignore                               忽略规则
 ```
 
 本地跑：
