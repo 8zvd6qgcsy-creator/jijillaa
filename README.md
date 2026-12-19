@@ -44,3 +44,25 @@ DEEPSEEK_API_KEY=sk-xxx BARK_URL=https://api.day.app/xxx/ python bark_notifier.p
 ## License
 
 MIT
+
+
+---
+
+## 项目简介
+
+一个零运维的 DeepSeek 余额监控小工具：不用自己开电脑、不用租服务器，GitHub Actions 每小时自动查一次账户余额，再通过 Bark 把结果推送到 iPhone。适合想随时掌握 API 余额、又不想频繁登录平台查看的人。
+
+## 功能特点
+
+- **定时自动查**：每小时第 7 分钟（UTC）自动运行，也可以在 Actions 页面手动触发。
+- **按币种汇总**：调用 DeepSeek 官方余额接口，汇总总额、赠送与充值金额。
+- **推送到手机**：通过 Bark 推一条通知，标题是总额，正文带每个币种的明细。
+- **失败不静默**：查询失败也会推一条警告通知，余额查不到本身就是需要知道的事。
+- **密钥不落地**：API key 与 Bark 地址都放在 GitHub Actions Secrets 里，代码中不硬编码任何凭据。
+
+## 技术栈
+
+- Python（`bark_notifier.py` 单文件实现查余额 + 推送的全部逻辑，依赖见 `requirements.txt`）
+- GitHub Actions 定时任务（`.github/workflows/token-monitor.yml`）
+- DeepSeek 余额 API + Bark 推送服务
+- `tests/` 下有配套测试，变更记录见 `CHANGELOG.md`
